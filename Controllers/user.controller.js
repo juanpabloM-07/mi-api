@@ -80,10 +80,27 @@ const deleteUser = async (req, res) => {
     }
 };
 
+// Obtener un usuario por ID (Read One)
+const getUserById = async (req, res) => {
+    const { id } = req.params;
+    try {
+        const user = await User.findById(id);
+
+        if (!user) {
+            return res.status(404).json({ message: 'Usuario no encontrado' });
+        }
+
+        res.json(user);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
 // Exporta todas las funciones para que puedan ser vinculadas a las rutas (routes)
 module.exports = {
     getUsers,
     createUser,
     updateUser,
-    deleteUser
+    deleteUser,
+    getUserById
 };

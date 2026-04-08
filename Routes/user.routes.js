@@ -7,12 +7,17 @@ const {
     getUsers,
     createUser,
     updateUser,
-    deleteUser
+    deleteUser,
+    getUserById
 } = require('../Controllers/user.controller');
 
 // Define la ruta raíz del recurso (GET /) para obtener la lista de usuarios
 // Llama a la función getUsers del controlador
 router.get('/', getUsers);
+
+// Define una ruta con parámetro dinámico (GET /:id) para obtener un usuario específico por su ID
+// El ':id' permite capturar el identificador desde la URL
+router.get('/:id', getUserById);
 
 // Define la ruta raíz del recurso (POST /) para enviar datos y crear un usuario
 // Llama a la función createUser del controlador
